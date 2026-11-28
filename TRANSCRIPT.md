@@ -99,6 +99,22 @@ the agent in this session; the kit starter supplied only `LICENSE`,
    badges for `sstmade/black-friday-deal-finder`) and this
    `TRANSCRIPT.md`.
 
+7. **Revised after a local pre-submit check.** Running
+   `makefun check` on the first bundle passed 13 checks and failed
+   one: `thinking_revised` — no file took its final content from
+   2 or more messages. In the same session the agent then made two
+   real improvements to `app/views.js` in two separate messages:
+   (a) a "Clear filters" link in the filter bar, shown only while
+   any filter is active (with its `.clear` style in `style.css`);
+   (b) the deal page's cross-store table wrapped in a
+   `.table-wrap` div that scrolls horizontally, so it cannot
+   overflow on a phone (with its `.table-wrap` style). `verify.mjs`
+   gained 4 checks for the two features (15/15 pass), the
+   screenshots were retaken (the filtered view now shows the Clear
+   filters link), the build was re-run twice (byte-identical
+   `dossier.json`), and the re-check passed `thinking_revised`.
+   The revised files were committed as a second commit.
+
 ### Files handed in
 
 `main.ts`, `serve.ts`, `shoot.mjs`, `verify.mjs`, `LICENSE`,

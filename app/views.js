@@ -44,6 +44,7 @@ function options(list, current, allLabel) {
 export function listPage(visible, state, total) {
   const newLows = deals.filter((d) => d.verdict === "new-low").length;
   const best = Math.max(...deals.map(pctOff));
+  const anyFilter = state.q || state.category || state.store || state.minOff > 0 || state.newLows;
   const controls = `<section class="controls">
     <label>Search <input id="q" type="search" value="${esc(state.q || "")}" placeholder="AirPods, TV, Lego…"></label>
     <label>Category <select id="cat">${options(CATEGORIES, state.category, "All categories")}</select></label>
@@ -61,6 +62,7 @@ export function listPage(visible, state, total) {
       <option value="price-asc"${state.sort === "price-asc" ? " selected" : ""}>Lowest price</option>
       <option value="price-desc"${state.sort === "price-desc" ? " selected" : ""}>Highest price</option>
     </select></label>
+    ${anyFilter ? `<a class="clear" href="#/">Clear filters</a>` : ""}
   </section>`;
   const stats = `<p class="stats">Showing <strong>${visible.length} of ${total} deals</strong> · ${newLows} new lows · biggest cut ${best}% · all prices checked ${checkLabel(CHECKED)}</p>`;
   const grid =
@@ -81,9 +83,9 @@ export function dealPage(d) {
   const compare =
     rows.length > 1
       ? `<h2>Same product, other stores</h2>
-    <table class="compare"><thead><tr><th>Store</th><th>Price</th><th></th></tr></thead><tbody>
+    <div class="table-wrap"><table class="compare"><thead><tr><th>Store</th><th>Price</th><th></th></tr></thead><tbody>
     ${rows.map((r) => `<tr><td>${esc(r.store)}</td><td>${money(r.price)}</td><td>${r.here ? "This deal" : r.price === rows[0].price ? "Cheapest" : ""}</td></tr>`).join("")}
-    </tbody></table>`
+    </tbody></table></div>`
       : "";
   return `<p class="back"><a href="#/">← All deals</a></p>
   <article class="detail">

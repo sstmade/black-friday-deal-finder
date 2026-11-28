@@ -50,6 +50,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .controls label { font-size: 13px; font-weight: 700; color: var(--muted); }
 .controls label.check { padding-bottom: 8px; }
+.controls .clear { padding-bottom: 8px; font-weight: 700; }
 .controls input[type="search"], .controls select {
   display: block; margin-top: 4px; padding: 8px 10px;
   border: 1px solid var(--line); border-radius: 6px;
@@ -111,6 +112,7 @@ a:hover { text-decoration-thickness: 2px; }
 .facts dt { font-weight: 700; color: var(--muted); }
 .facts dd { margin: 0; }
 .compare { border-collapse: collapse; margin: 10px 0 22px; }
+.table-wrap { overflow-x: auto; }
 .compare th, .compare td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
 .compare th { background: var(--card); }
 .detail h2 { font-size: 20px; margin: 26px 0 8px; }

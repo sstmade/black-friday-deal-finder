@@ -84,6 +84,11 @@ async function main() {
 
     await go('#/?minOff=50&newLows=1');
     check('50%+ new-lows filter shows 4', (await evalJs('document.querySelectorAll(".card").length')) === 4);
+    check('clear-filters link appears when filtered', (await evalJs('!!document.querySelector(".controls .clear")')) === true);
+    check('clear-filters link points to #/', (await evalJs('document.querySelector(".controls .clear").getAttribute("href")')) === '#/');
+
+    await go('#/');
+    check('no clear-filters link without filters', (await evalJs('!!document.querySelector(".controls .clear")')) === false);
 
     await go('#/?q=lego');
     check('search "lego" finds deals', (await evalJs('document.querySelectorAll(".card").length')) === 2);
@@ -92,6 +97,7 @@ async function main() {
     check('deal page verdict box', (await evalJs('!!document.querySelector(".verdict-box")')) === true);
     check('deal page verdict says New low', (await evalJs('document.querySelector(".verdict-box h2").textContent')).includes('New low'));
     check('cross-store table has 4 rows', (await evalJs('document.querySelectorAll(".compare tbody tr").length')) === 4);
+    check('compare table wrapped for phone scrolling', (await evalJs('!!document.querySelector(".table-wrap table.compare")')) === true);
     check('store link present', (await evalJs('document.querySelector(".store-link").href')).includes('amazon.com'));
 
     await go('#/how');
